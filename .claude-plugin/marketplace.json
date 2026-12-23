@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "claude-keeper",
-      "description": "/claude-keeper:setup の 1 本で .claude/ と CLAUDE.md を作り直す。既存のスキル・コマンド・エージェントは消すかどうかを聞いてから消し、日本語の文書と文言を natural-japanese と yomiyasu で直すコマンド /nihongo を置く。",
+      "description": "/claude-keeper:setup の 1 本で .claude/ と CLAUDE.md を作り直す。既存のスキル・コマンド・エージェントは、消すかどうかを聞いてから消す。日本語の文書と文言を natural-japanese と yomiyasu で直すコマンド /nihongo を置く。",
       "author": {
         "name": "kosei-matsuzaki"
       },

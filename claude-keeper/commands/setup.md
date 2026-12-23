@@ -10,12 +10,12 @@ setup が置くものは 3 つ。
 
 | 置くもの | 元 | 加工 |
 |---|---|---|
-| `.claude/commands/nihongo.md` | `${CLAUDE_PLUGIN_ROOT}/templates/nihongo.md` | そのまま写す。1 文字も変えない |
+| `.claude/commands/nihongo.md` | `${CLAUDE_PLUGIN_ROOT}/templates/nihongo.md` | そのままコピーする。1 文字も変えない |
 | `.claude/settings.json` | `${CLAUDE_PLUGIN_ROOT}/templates/settings.json` | 既存を残すときは中身を足し合わせる(4 節) |
 | `CLAUDE.md` | このリポジトリを読んで書く | 毎回書き直す(5 節) |
 
 `/nihongo` は natural-japanese と yomiyasu を使って、指定した範囲の日本語を直すコマンド。
-`settings.json` にはこの 2 つのプラグインを書いておく。リポジトリを開いた人に入れるよう促すためだ。
+`settings.json` にはこの 2 つのプラグインの設定を書いておく。リポジトリを開いた人に入れるよう促すためだ。
 
 ## 1. 今あるものを見る
 
@@ -58,7 +58,7 @@ git リポジトリでなければ、すべてが戻せない。そのことを 
 
 AskUserQuestion で、空でない種類ごとに 1 問ずつ聞く。1 回の呼び出しで 4 問まで。5 種類以上あれば 2 回に分ける。
 
-問いの文には、その種類の中身を名前で並べる(10 件を超えたら最初の 10 件と残りの件数)。
+問いの文にはその種類の中身を名前で並べる(10 件を超えたら最初の 10 件と残りの件数)。
 git で管理していないものがあれば、その名前と「消すと戻せない」を問いの文に書く。
 
 選択肢は次のとおり。
@@ -88,9 +88,9 @@ find .claude -type d -empty -delete
 
 そのあと置く。
 
-1. `.claude/commands/nihongo.md`: `${CLAUDE_PLUGIN_ROOT}/templates/nihongo.md` をそのまま写す
+1. `.claude/commands/nihongo.md`: `${CLAUDE_PLUGIN_ROOT}/templates/nihongo.md` をそのままコピーする
 2. `.claude/settings.json`:
-   - 無い、または消したなら、`${CLAUDE_PLUGIN_ROOT}/templates/settings.json` をそのまま写す
+   - 無い、または消したなら、`${CLAUDE_PLUGIN_ROOT}/templates/settings.json` をそのままコピーする
    - 残すなら、雛形の `extraKnownMarketplaces` と `enabledPlugins` の項目を足す。既にある項目は変えない。
      ほかのキー(`permissions`、`env`、`hooks` など)には触らない。書いたあとで JSON として読めるか確かめる
 3. `.claude/settings.local.json` は、消すと答えたとき以外は触らない
@@ -136,7 +136,7 @@ find .claude -type d -empty -delete
 
 - 消したもの(種類ごとに名前を並べる)と、残したもの
 - 置いたもの(`nihongo.md` を上書きしたか、`settings.json` を作ったか足したか)
-- `CLAUDE.md` の見出しの構成と、前の版から残さなかった節
+- `CLAUDE.md` の見出しの構成と、置き換える前の `CLAUDE.md` から残さなかった節
 - 依存プラグインが入っているか。入っていなければ入れ方
 - 使い方の例: `/nihongo docs/`、`/nihongo src/components/ README.md`、`/nihongo --check docs/`
 - 戻し方: git で管理していたものは `git restore` と `git checkout` で戻せる
