@@ -9,11 +9,11 @@
   "plugins": [
     {
       "name": "claude-keeper",
-      "description": "リポジトリに Claude を導入する入口。現状を測って規約を作り、このプロジェクトに要る役・規約・コマンドを .claude/ に生成する。生成したあとプロジェクトは claude-keeper 無しで回り、役は会話文脈を持たないサブエージェントとして実装者に肩入れせずに docs・コード・機能を見る。",
+      "description": "/claude-keeper:setup の 1 本で .claude/ と CLAUDE.md を作り直す。既存のスキル・コマンド・エージェントは消すかどうかを聞いてから消し、日本語の文書と文言を natural-japanese と yomiyasu で直すコマンド /nihongo を置く。",
       "author": {
         "name": "kosei-matsuzaki"
       },
-      "category": "project-management",
+      "category": "productivity",
       "source": "./claude-keeper"
     }
   ]

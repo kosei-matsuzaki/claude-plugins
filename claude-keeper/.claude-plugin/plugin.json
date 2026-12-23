@@ -1,11 +1,16 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "claude-keeper",
-  "description": "リポジトリに Claude を導入する入口。現状を測って規約を作り、このプロジェクトに要る役・規約・コマンドを .claude/ に生成する。docs が古びる・コードが伸びて散る・機能の筋を疑う人がいない、を 1 つの仕組みで見張る。",
-  "version": "0.2.1",
+  "description": "/claude-keeper:setup の 1 本で .claude/ と CLAUDE.md を作り直す。既存のスキル・コマンド・エージェントは消すかどうかを聞いてから消し、日本語の文書と文言を natural-japanese と yomiyasu で直すコマンド /nihongo を置く。",
+  "version": "1.0.0",
   "author": {
     "name": "kosei-matsuzaki",
     "email": "sunlight.michishirube@gmail.com"
   },
-  "keywords": ["claude-md", "subagents", "scaffolding", "documentation", "refactoring"]
+  "keywords": [
+    "claude-md",
+    "setup",
+    "japanese",
+    "proofreading"
+  ]
 }
