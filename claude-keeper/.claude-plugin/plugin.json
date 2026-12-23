@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "claude-keeper",
   "description": "/claude-keeper:setup の 1 本で .claude/ と CLAUDE.md を作り直す。既存のスキル・コマンド・エージェントは、消すかどうかを聞いてから消す。日本語の文書と文言を natural-japanese と yomiyasu で直すコマンド /nihongo を置く。",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "kosei-matsuzaki",
     "email": "sunlight.michishirube@gmail.com"
