@@ -6,16 +6,18 @@ allowed-tools: Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion
 このリポジトリの `.claude/` と `CLAUDE.md` を作り直す。無ければ作り、あれば置き換える。
 終わったときに `.claude/` に残っているのは、setup が置いたものと、ユーザーが残すと答えたものだけになる。
 
-setup が置くものは 3 つ。
+setup が置くものは 4 つ。
 
 | 置くもの | 元 | 加工 |
 |---|---|---|
 | `.claude/commands/nihongo.md` | `${CLAUDE_PLUGIN_ROOT}/templates/nihongo.md` | そのままコピーする。1 文字も変えない |
+| `.claude/nihongo-style.md` | `${CLAUDE_PLUGIN_ROOT}/templates/nihongo-style.md` | そのままコピーする。既にあるときは残すかどうかを聞く(3 節) |
 | `.claude/settings.json` | `${CLAUDE_PLUGIN_ROOT}/templates/settings.json` | 既存を残すときは中身を足し合わせる(4 節) |
 | `CLAUDE.md` | このリポジトリを読んで書く | 毎回書き直す(5 節) |
 
 `/nihongo` は natural-japanese と yomiyasu を使って、指定した範囲の日本語を直すコマンド。
 `settings.json` にはこの 2 つのプラグインの設定を書いておく。リポジトリを開いた人に入れるよう促すためだ。
+`nihongo-style.md` は `/nihongo` が当てる文体の決まりで、ユーザーが自分の好みに書き換えて使う。
 
 ## 1. 今あるものを見る
 
@@ -43,6 +45,7 @@ git リポジトリでなければ、すべてが戻せない。そのことを 
 | エージェント | `.claude/agents/*.md` |
 | フック・その他 | `.claude/hooks/`、`.claude/output-styles/`、`.claude/rules/`、ほかの何にも当たらないファイル |
 | 設定 | `.claude/settings.json`、`.claude/settings.local.json` |
+| 文体の決まり | `.claude/nihongo-style.md` |
 | 旧 claude-keeper の残り | `.claude/policy.yml`、`.claude/judgments.yml`、`.claude/manifest.json`、`docs/.docs-policy.yml`、`.code-policy.yml`、`.code-keeper/` |
 
 旧 claude-keeper(1.0 より前)が生成したコマンド・エージェント・スキルは、名前の後ろに
@@ -69,6 +72,7 @@ git で管理していないものがあれば、その名前と「消すと戻�
 | 旧 claude-keeper の残り | 「全部消す (Recommended)」「全部残す」。1.0 からは何も読まない |
 | `settings.json` | 「残して、依存プラグインの設定だけ足す (Recommended)」「消して作り直す」 |
 | `settings.local.json` | 「残す (Recommended)」「消す」。個人の設定で、ふつう git に入っていない |
+| `nihongo-style.md` | 「残す (Recommended)」「雛形で作り直す」。ユーザーが好みに書き換えたものかもしれない |
 
 「1 つずつ選ぶ」と答えた種類は、続けて multiSelect で「消すものを選んでください」と聞く。
 1 問に 4 件まで、1 回に 4 問まで。選ばれなかったものは残す。各選択肢の説明には 2 節で読んだ 1 行を入れる。
@@ -93,7 +97,8 @@ find .claude -type d -empty -delete
    - 無い、または消したなら、`${CLAUDE_PLUGIN_ROOT}/templates/settings.json` をそのままコピーする
    - 残すなら、雛形の `extraKnownMarketplaces` と `enabledPlugins` の項目を足す。既にある項目は変えない。
      ほかのキー(`permissions`、`env`、`hooks` など)には触らない。書いたあとで JSON として読めるか確かめる
-3. `.claude/settings.local.json` は、消すと答えたとき以外は触らない
+3. `.claude/nihongo-style.md`: 無い、または「雛形で作り直す」と答えたなら、`${CLAUDE_PLUGIN_ROOT}/templates/nihongo-style.md` をそのままコピーする。残すと答えたなら触らない
+4. `.claude/settings.local.json` は、消すと答えたとき以外は触らない
 
 ## 5. CLAUDE.md を書く
 
@@ -135,7 +140,8 @@ find .claude -type d -empty -delete
 ## 7. 報告する
 
 - 消したもの(種類ごとに名前を並べる)と、残したもの
-- 置いたもの(`nihongo.md` を上書きしたか、`settings.json` を作ったか足したか)
+- 置いたもの(`nihongo.md` を上書きしたか、`settings.json` を作ったか足したか、`nihongo-style.md` を置いたか残したか)
+- 文体の決まりは `.claude/nihongo-style.md` を書き換えると変えられること
 - `CLAUDE.md` の見出しの構成と、置き換える前の `CLAUDE.md` から残さなかった節
 - 依存プラグインが入っているか。入っていなければ入れ方
 - 使い方の例: `/nihongo docs/`、`/nihongo src/components/ README.md`、`/nihongo --check docs/`
